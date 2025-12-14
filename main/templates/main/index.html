@@ -1,0 +1,23 @@
+{% extends 'main/base.html' %}
+
+{% block title %}
+    {{ title }}
+{% endblock %}
+
+{% block content %}
+    {% if tasks %}
+        {% for i in tasks %}
+        <form method = "post">
+            {% csrf_token %}
+            <div class = "alert alert-warning mt-2">
+                <h5>{{ i.title }}<button style = "float: right" type = "submit" class = "btn btn-danger">Видалити</button></h3>
+                <p>{{ i.task }}</p> 
+                <input type="hidden" name="id" value={{i.id}}>
+            </div>
+        </form>
+        {% endfor %}  
+    {% else %}
+        <h1>Немає завдань</h1>
+    {% endif %}
+{% endblock %}
+{% block mail %}{% csrf_token %}{{mailform.mail}}{% endblock %}

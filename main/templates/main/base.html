@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    {% load static %}
+    <link rel = "stylesheet" href = "https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href={% static "css/base.css" %}>
+</head>
+<body>
+    <canvas id = "c1" width="4" height="3" style = 'width: 100% ;height: 100%;object-fit: cover;position: fixed;z-index: -1;'></canvas>
+    <script src= {% static "js/canvas.js" %}></script>
+    <div style = "background: #333333;" class="d-flex flex-column flex-md-row align-items-center pb-3 border-bottom border-5 border-dark rounded-bottom">
+        <a href="/about-us" class="d-flex align-items-center text-dark text-decoration-none">
+          <img src="https://img.icons8.com/nolan/64/earth-element.png"/> 
+          <span class="fs-4 text-muted">Glitch Company</span>
+        </a>
+        
+  
+        <nav class="d-inline-flex mt-2 mt-md-0 ms-md-auto">
+          <a class="me-4 py-2 text-light text-decoration-none" href="{% url 'home' %}">Головна</a>
+          <a class="me-4 py-2 text-light text-decoration-none" href="{% url 'about' %}">Про нас</a>
+          <a class="me-4 py-2 text-light text-decoration-none" href="{% url 'create' %}">Створити завдання</a>
+        </nav>
+    </div>
+    <div style ="display: inline-block;position: fixed;width:100%;height: 730px;overflow-y: auto;" >
+    {% block content %}{% endblock %}
+    </div>
+    <div  class="pre-footer-classic bottom-tabl bg-gray-700 context-dark border-top border-5 border-dark rounded-top">
+        <div class="container">
+          <div class="row row-30 justify-content-lg-between">
+            <div class="col-sm-6 col-lg-3 col-xl-3">
+              <h5 class = "text-light">Location</h5>
+              <ul class="list list-sm">
+                <p class = "text-light">1418 Riverwood Drive,</p>
+                <p class = "text-light">Suite 3845 Cottonwood,</p>
+                <p class = "text-light">United States</p>
+              </ul>
+            </div>
+            <div class="col-sm-6 col-lg-4 col-xl-3">
+              <h5 class = "text-light">Contacts</h5>
+              <dt class = "text-light">Ph - 1-300-123-1234</dt>
+              <dt class = "text-light">Email - Glitch@gmail.com</dt><br>
+              <ul class="list-inline list-inline-sm">
+                <li><a href="https://www.facebook.com/"><img src="https://img.icons8.com/nolan/48/facebook-new.png"/></a>
+                    <a href="https://www.instagram.com/"><img src="https://img.icons8.com/nolan/48/instagram-new.png"/></a>
+                    <a href="#"><img src="https://img.icons8.com/nolan/48/telegram-app.png"/></a>
+                    <a href="#"><img src="https://img.icons8.com/nolan/48/twitter-squared.png"/></a></li>
+              </ul>
+            </div>
+            <div class="col-lg-4">
+              <h5 class = "text-light">Newsletter</h5>
+              <form class="rd-form rd-mailform" method="post">
+                <div class="form-wrap form-wrap-icon">
+                  {% block mail %}{% endblock %}
+                  <input type="hidden" name="id" value="-1">
+                  <label class="form-label rd-input-label text-light">E-mail</label>
+                </div>
+                <button type = "submit" class="btn btn-warning">Subscribe</button>
+              </form>
+            </div>
+          </div>
+        </div>
+    </div>
+</body>
+</html>
